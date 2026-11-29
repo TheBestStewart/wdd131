@@ -179,7 +179,6 @@ nav a:hover {
   border-top: 1px solid;
   border-right: 1px solid;
 }
-
-.wireframe {
-    max-width: 90%;
+.images {
+  display: flex;
 }

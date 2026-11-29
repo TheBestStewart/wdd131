@@ -19,15 +19,32 @@
 			<hr />
 			<h2>Overview</h2>
 			<h3>Purpose</h3>
-			<p>To make a fun game for people to play through.</p>
+			<p>
+				My primary purpose is to make a game that is fun. The goal of this is to have something to look 
+				back on and be proud of if I ever decide to make a game for real (which is a possibility).
+				My secondary purpose (and, to be honest, the more practical one) is to test my understanding 
+				of html, css, and javascript. I am not planning on going into a career adjacent to web development, 
+				so the goal of this is to build upon and hone the logic necessary to create working products,
+				which will hopefully be useful to me in my future career.
+			</p>
 			<!-- change this -->
 
 			<h3>Audience</h3>
-			<p>People who are interested in a challenging yet fair game.</p>
+			<p>
+				I want those who play this game to give me feedback on a variety of things, so that in the future 
+				I will be able to create a more polished product. I want them to give feedback on not just game elements
+				but also accessibility and functionality. I want to know what doesn't work for them and why. People that
+				will be able to give me this feedback are my primary audience.
+			</p>
 			<!-- change this -->
 
 			<h3>Dynamic elements</h3>
-			<p>Health, level, attack, and experience of both you and the enemy.</p>
+			<p>
+				HP(responding to attacks), Level(changes based on experience gained), MP(changes based on player actions), 
+				Attack Button(calls the attack function), Defend Button(calls the defense function),
+				Monster(called randomly based on character stats), Equipment(alters attack, speed, and a variety of other factors), 
+				Skills(alters any aspect of the game), Quests(update based on player behavior)
+			</p>
 			<!-- change this -->
 
 			<hr />
@@ -82,18 +99,53 @@
 
 			<h3>Wireframes</h3>
 
-			<h3>Landing page</h3>
+			<h3>Home page</h3>
 			<p>
-				Instead of alternate pages the tabs are popups that replace the main
-                space on the page. The help tab is automatically loaded when the page
-                is loaded to ensure that players can navigate it. It displays information
-                on how to interact with the game. The inventory tab is for items that the
-                player has picked up. The logs tab is for information not otherwise listed
-                in the output. The output is a log of actions the player (or monsters) have
-                taken. The desktop site will be a wider version of the same pages.
-                All of the tabs will have logo images.
+				Basic information is shown on the home page, most important being the output, which is a log
+				of all of the 'actions' players or monsters take, while also describing environments and the
+				like. The logo is present on the desktop site but not the mobile site in the wireframes, this
+				was an oversight and the logo will be present in both orientations. A small image will be
+				provided based on the type of equipment present in the equipped field. The text inside of the
+				monster card will be flavor text describing the monster. A sample equipment image is shown above
+				the wireframes.
 			</p>
-			<img src="images/wireframe.jpeg" alt="home page wireframe" class="wireframe"/>
+			<img src="images/dagger-med.png" alt="sample image">
+			<div class="images">
+				<img src="images/mobile-home.png" alt="home page mobile wireframe"/>
+				<img src="images/desktop-home.png" alt="home page desktop wireframe"/>
+			</div>
+			<h3>Inventory page</h3>
+			<p>
+				Both of the inventory pages are based on different categories of items but ultimately
+				are layed out the exact same, so only one wireframe has been drawn. The page is a simple
+				overview of different items and their effects. A small amount of flavor text will be
+				provided for each item. Given enough time (and desire), images for every item may be
+				created.
+			</p>
+			<div class="images">
+				<img src="images/mobile-inventory.png" alt="inventory page mobile wireframe"/>
+				<img src="images/desktop-inventory.png" alt="inventory page desktop wireframe"/>
+			</div>
+			<h3>Logs page</h3>
+			<p>
+				The quests page will be layed out exactly like the skills page (but with 'uncompleted'
+				and 'completed' as the fields), so only one wireframe has been drawn. The title is given
+				followed by a short description of either the skill or the quest.
+			</p>
+			<div class="images">
+				<img src="images/mobile-logs.png" alt="logs page mobile wireframe"/>
+				<img src="images/desktop-logs.png" alt="logs page desktop wireframe"/>
+			</div>
+			<h3>Help page</h3>
+			<p>
+				This page will contain information on how to interact with the game.
+				You could think of it as a user's manual of sorts. Depending on how much time is needed
+				for other aspects of the game this may become much more fleshed out than it is currently.
+			</p>
+			<div class="images">
+				<img src="images/mobile-help.png" alt="help page mobile wireframe"/>
+				<img src="images/desktop-help.png" alt="help page desktop wireframe"/>
+			</div>
 		</main>
 	</body>
 </html>
