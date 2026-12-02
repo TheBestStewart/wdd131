@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/styles.css">
+    <script src="scripts/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div id="main-div">
+                <a href="index.html">
+                    <img src="images/logo-med.png" alt="logo" id="logo">
+                </a>
+                <button class="nav" id="inventory">Inventory</button>
+                <button class="nav" id="logs">Logs</button>
+                <a class="nav" href="help.html">Help</a>
+            </div>
+            <div id="inv-sec">
+                <button class="nav" id="weapons">Weapons</button>
+                <button class="nav" id="items">Items</button>
+            </div>
+            <div id="logs-sec">
+                <button class="nav" id="skills">Skills</button>
+                <button class="nav" id="quests">Quests</button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <article id="encounter">
+            <h3>Sample</h3>
+            <p>If you're seeing this, something broke. This is placeholder text.</p>
+            <p id="encounter-hp">0/0</p>
+        </article>
+        <article id="player">
+            <h3>Player Name</h3>
+            <button id="attack">Attack</button>
+            <button id="defend">Defend</button>
+            <p id="player-hp">10/10</p>
+            <p id="player-mp">10/10</p>
+        </article>
+        <article id="equipment">
+            <h3>Equipped:</h3>
+            <div class="equipped">
+                <img src="images/dagger-med.png">
+                <p>Dagger</p>
+            </div>
+        </article>
+        <article id="output">
+            <h3>Output</h3>
+            <p></p>
+        </article>
+    </main>
+    <footer>
+        <p>&copy;Stewart Smith 2026</p>
+    </footer>
+</body>
+</html>
