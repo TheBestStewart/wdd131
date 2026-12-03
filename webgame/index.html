@@ -13,22 +13,12 @@
 <body>
     <header>
         <nav>
-            <div id="main-div">
-                <a href="index.html">
-                    <img src="images/logo-med.png" alt="logo" id="logo">
-                </a>
-                <button class="nav" id="inventory">Inventory</button>
-                <button class="nav" id="logs">Logs</button>
-                <a class="nav" href="help.html">Help</a>
-            </div>
-            <div id="inv-sec">
-                <button class="nav" id="weapons">Weapons</button>
-                <button class="nav" id="items">Items</button>
-            </div>
-            <div id="logs-sec">
-                <button class="nav" id="skills">Skills</button>
-                <button class="nav" id="quests">Quests</button>
-            </div>
+            <a href="index.html">
+                <img src="images/logo-med.png" alt="logo" id="logo">
+            </a>
+            <a class="nav" href="inventory.html">Inventory</a>
+            <a class="nav" href="logs.html">Logs</a>
+            <a class="nav" href="help.html">Help</a>
         </nav>
     </header>
     <main>
@@ -39,8 +29,10 @@
         </article>
         <article id="player">
             <h3>Player Name</h3>
-            <button id="attack">Attack</button>
-            <button id="defend">Defend</button>
+            <div id="player-buttons">
+                <button id="attack">Attack</button>
+                <button id="defend">Defend</button>
+            </div>
             <p id="player-hp">10/10</p>
             <p id="player-mp">10/10</p>
         </article>
