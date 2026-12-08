@@ -328,15 +328,21 @@ function monsterDrop() {
 }
 function weaponAttack() {
     const equip = JSON.parse(localStorage.getItem('equipped'));
+    const active = currentMonster();
     let damage = 0;
     if (equip.left == 1 && equip.right != 1) {
         damage = weapons[equip.right - 1].attack;
     }else if (equip.right == 1 && equip.left != 1){
         damage = weapons[equip.left - 1].attack;
     }else {
-        damage = parseInt(equip.right, 10) + parseInt(equip.left, 10);
+        damage = parseInt(weapons[equip.right - 1].attack, 10) + parseInt(weapons[equip.left - 1].attack, 10);
     }
-    return damage;
+    return damage - active.defense;
+}
+function weaponDefense() {
+    const equip = JSON.parse(localStorage.getItem('equipped'));
+    const defense = parseInt(weapons[equip.right - 1].defense, 10) + parseInt(weapons[equip.left - 1].defense, 10);
+    return defense;
 }
 const current = localStorage.getItem('current');
 const attackBtn = document.querySelector("#attackBtn");
@@ -348,14 +354,15 @@ if (attackBtn) {
         const monstattack = monstchoice(active);
         const mDmg = active.attack;
         const wpnAtk = weaponAttack();
+        const wpnDef = weaponDefense();
         let trueAtk = 0;
         let mAtk = 0;
         if (monstattack == "crush"){
             trueAtk = wpnAtk * 2;
-            mAtk = Math.floor(mDmg / 2);
+            mAtk = Math.floor((mDmg - wpnDef) / 2);
         }else {
             trueAtk = wpnAtk;
-            mAtk = mDmg;
+            mAtk = (mDmg - wpnDef);
         }
         console.log(trueAtk, mAtk);
         return;
@@ -367,17 +374,18 @@ if (dodgeBtn) {
         const monstattack = monstchoice(active);
         const mDmg = active.attack;
         const wpnAtk = weaponAttack();
+        const wpnDef = weaponDefense();
         let trueAtk = 0;
         let mAtk = 0;
         if (monstattack == "crush"){
             trueAtk = wpnAtk;
-            mAtk = mDmg;
+            mAtk = (mDmg - wpnDef);
         }else if (monstattack == "slash"){
             trueAtk = Math.floor(wpnAtk / 2);
-            mAtk = mDmg * 2;
+            mAtk = (mDmg - wpnDef) * 2;
         }else {
             trueAtk = wpnAtk * 2;
-            mAtk = Math.floor(mDmg / 2);
+            mAtk = Math.floor((mDmg - wpnDef) / 2);
         }
         console.log(trueAtk, mAtk);
         return;
@@ -389,14 +397,15 @@ if (defendBtn) {
         const monstattack = monstchoice(active);
         const mDmg = active.attack;
         const wpnAtk = weaponAttack();
+        const wpnDef = weaponDefense();
         let trueAtk = 0;
         let mAtk = 0;
         if (monstattack == "slash"){
             trueAtk = wpnAtk * 2;
-            mAtk = Math.floor(mDmg / 2);
+            mAtk = Math.floor((mDmg - wpnDef) / 2);
         }else {
             trueAtk = Math.floor(wpnAtk / 2);
-            mAtk = mDmg * 2;
+            mAtk = (mDmg - wpnDef) * 2;
         }
         console.log(trueAtk, mAtk);
         return;
