@@ -304,6 +304,28 @@ function monsterPicker() {
     localStorage.setItem('current', current);
     return;
 }
+function currentMonster() {
+    const current = localStorage.getItem('current');
+    return current;
+}
+function monsterDrop() {
+    const current = currentMonster();
+    const monst = monsters[current - 1];
+    const drop = monst.drop;
+    const wpnlist = JSON.parse(localStorage.getItem('weaponList'));
+    if (wpnlist[drop] == 'yes') {
+        return;
+    }else {
+        const math = Math.floor(Math.random() * monst.chance + 1);
+        if (math == 1) {
+            wpnlist[drop] = 'yes';
+            localStorage.setItem('weaponList', JSON.stringify(wpnlist));
+            return;
+        }else {
+            return;
+        }
+    }
+}
 const current = localStorage.getItem('current');
 const active = monsters[current - 1];
 const attack = document.querySelector("#attack");
