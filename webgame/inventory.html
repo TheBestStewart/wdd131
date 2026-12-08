@@ -17,19 +17,29 @@
                 <img src="images/logo-med.png" alt="logo" id="logo">
             </a>
             <a class="nav" href="inventory.html">Inventory</a>
-            <a class="nav" href="logs.html">Logs</a>
+            <!--<a class="nav" href="logs.html">Logs</a>-->
             <a class="nav" href="help.html">Help</a>
         </nav>
-        <div class="sec">
+        <!--<div class="sec">
             <button class="nav" id="weapons">Weapons</button>
             <button class="nav" id="items">Items</button>
-        </div>
+        </div>-->
     </header>
     <main>
-        <article class="item">
-            <h3>Sample</h3>
-            <p>If you're seeing this, something broke. This is placeholder text.</p>
-        </article>
+        <section id="inventory">
+            <div class="item">
+                <h3>Sample</h3>
+                <p>If you're seeing this, something broke. This is placeholder text.</p>
+            </div>
+        </section>
+        <dialog id="equipping">
+            <button id="close">X</button>
+            <p id="message">Choose a hand to equip this weapon in.</p>
+            <div id="equipping-buttons">
+                <button id="right"><img src="images/nothing.png"></button>
+                <button id="left"><img src="images/nothing.png"></button>
+            </div>
+        </dialog>
     </main>
     <footer>
         <p>&copy;Stewart Smith 2026</p>

@@ -36,6 +36,9 @@ body {
   font-optical-sizing: auto;
   font-weight: normal;
   font-style: normal;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
 header, footer {
   background-color: #4b9cd6;
@@ -46,6 +49,7 @@ footer p {
 main {
   background-color: var(--accent3-color);
   padding: 1em 0;
+  flex: 1;
 }
 button {
   font-family: "Alegreya", serif;
@@ -66,6 +70,8 @@ nav {
   border: 2px solid var(--tertiary-color);
   max-width: 100%;
   max-height: 40px;
+  min-height: 30px;
+  min-width: 30px;
 }
 .sec {
   display: flex;
@@ -82,7 +88,7 @@ nav {
   border: 2px solid var(--tertiary-color);
   border-radius: 5px;
   text-decoration: none;
-  width: 30%;
+  width: 40%;
   display:flex;
   justify-content: center;
 }
@@ -96,11 +102,20 @@ nav {
   border: 2px solid var(--tertiary-color);
   border-radius: 5px;
   padding: 0 1em;
-  margin: 1em;
+  margin: 0.5em 0.75em;
   margin-top: 0;
 }
-#encounter h3, p {
-  margin: 0.5em 0;
+#encounter-p {
+  height: 2.5em;
+}
+h3 {
+  margin: 0.3em 0;
+}
+p {
+  margin: 0.4em 0;
+}
+#encounter p {
+  font-size: 0.85em;
 }
 #encounter-hp {
   background-color: #cc1515;
@@ -114,10 +129,7 @@ nav {
   border: 2px solid var(--tertiary-color);
   border-radius: 5px;
   padding: 0 1em;
-  margin: 1em;
-}
-#player h3 {
-  margin: 0.5em 0;
+  margin: 0.5em 0.75em;
 }
 #player-hp {
   background-color: #cc1515;
@@ -143,7 +155,7 @@ nav {
   font-size: 1em;
   border: 2px solid var(--tertiary-color);
   border-radius: 5px;
-  width: 48%;
+  width: 32%;
 }
 #player button:hover {
   cursor: pointer;
@@ -154,7 +166,7 @@ nav {
   border: 2px solid var(--tertiary-color);
   border-radius: 5px;
   padding: 0 1em;
-  margin: 1em;
+  margin: 0.5em 0.75em;
   display: flex;
   align-items: center;
   gap: 0.25em;
@@ -166,7 +178,7 @@ nav {
   font-weight: 600;
   gap: 0.1em;
   align-items: center;
-  margin: 0.25em;
+  margin-left: 0.25em;
   max-width: 45%;
 }
 .equipped img {
@@ -180,7 +192,81 @@ nav {
   background-color: var(--secondary-color);
   border: 2px solid var(--tertiary-color);
   border-radius: 5px;
-  padding: 0 1em;
-  margin: 1em;
+  padding: 1em;
+  padding-top: 0;
+  margin: 0.5em 0.75em;
   margin-bottom: 0;
+}
+#output-box {
+  color: white;
+  background-color: var(--primary-color);
+  border: 2px solid var(--tertiary-color);
+  border-radius: 5px;
+  padding: 0 1em;
+  overflow: scroll;
+  font-size: 0.85em;
+  max-height: 21vh;
+}
+.item {
+  background-color: var(--secondary-color);
+  border: 2px solid var(--tertiary-color);
+  border-radius: 5px;
+  padding: 0 1em;
+  margin: 0.75em;
+  margin-top: 0;
+  font-size: 0.9em;
+}
+.itemequip {
+  display: flex;
+  justify-content: space-between;
+}
+.equip {
+  background-color: var(--accent4-color);
+  border: 2px solid var(--tertiary-color);
+  border-radius: 5px;
+  margin: 0.5em 0;
+}
+.equip:hover {
+  cursor: pointer;
+  background-color: var(--quartery-color);
+}
+#help-box {
+  background-color: var(--secondary-color);
+  border: 2px solid var(--tertiary-color);
+  border-radius: 5px;
+  padding: 0 1em;
+  margin: 0 0.75em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75em;
+}
+#equipping {
+  justify-self: center;
+  align-self: center;
+  width: 80%;
+  font-size: 0.75em;
+  text-align: right;
+}
+#equipping p {
+  text-align: center;
+}
+#equipping-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+}
+#right, #left {
+  padding: 0;
+  border: none;
+  background-color: white;
+}
+#right img, #left img {
+  height: 40px;
+  display: block;
+  border: 2px solid var(--tertiary-color);
+  border-radius: 5px;
+}
+#right img:hover, #left img:hover, #close:hover{
+  cursor: pointer;
 }

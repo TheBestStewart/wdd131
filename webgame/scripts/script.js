@@ -3,7 +3,423 @@
 //localStorage.removeItem(key);
 //localStorage.clear();
 
-const user = {name: 'John Doe', age: 30};
-localStorage.setItem('user', JSON.stringify(user));
-const getUser = JSON.parse(localStorage.getItem('user'));
-console.log(getUser.name);
+//const user = {name: 'John Doe', age: 30};
+//localStorage.setItem('user', JSON.stringify(user));
+//const getUser = JSON.parse(localStorage.getItem('user'));
+//console.log(getUser.name);
+if (localStorage.getItem('first') == 1) {
+    
+}else {
+    const weaponlist = {1: 'yes', 2: 'yes', 3: 'no', 4: 'no', 5: 'no', 6: 'no', 7: 'no', 8: 'no', 9: 'no', 10: 'no', 11: 'no', 12: 'no', 13: 'no', 14: 'no'};
+    const equip = {right: 1, left: 1};
+    localStorage.setItem('weaponList', JSON.stringify(weaponlist));
+    localStorage.setItem('equipped', JSON.stringify(equip));
+    localStorage.setItem('first', 1)
+}
+if (localStorage.getItem('current') != null) {
+
+}else {
+    monsterPicker();
+}
+const weapons = [
+    {
+        id: 1,
+        name:'Nothing',
+        smallname:'Nothing',
+        description:'Your bare fists.',
+        attack:1,
+        defense:0,
+        right:'yes',
+        twohand:'no',
+        level:0,
+        image:'images/nothing.png'
+    },
+    {
+        id: 2,
+        name:'Wooden Dagger',
+        smallname:'Dagger',
+        description:'A small wooden dagger. It is easily swung around, though it is not very strong.',
+        attack:5,
+        defense:0,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/dagger-med.png'
+    },
+    {
+        id: 3,
+        name:'Wooden Sword',
+        smallname:'Sword',
+        description:'A small wooden sword. It is only slightly better than a dagger.',
+        attack:7,
+        defense:0,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 4,
+        name:'Wooden Shield',
+        smallname:'Shield',
+        description:'A small wooden shield. It is used for defense instead of attack.',
+        attack:0,
+        defense:5,
+        right:'no',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 5,
+        name:'Wooden Club',
+        smallname:'Club',
+        description:'A small wooden club. A glorified stick.',
+        attack:4,
+        defense:1,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 6,
+        name:'Wooden Greatsword',
+        smallname:'Greatsword',
+        description:'A large wooden greatsword.',
+        attack:12,
+        defense:0,
+        right:'yes',
+        twohand:'yes',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 7,
+        name:'Iron Dagger',
+        smallname:'Dagger',
+        description:'An iron dagger. Better than wood.',
+        attack:15,
+        defense:0,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/dagger-med.png'
+    },
+    {
+        id: 8,
+        name:'Iron Sword',
+        smallname:'Sword',
+        description:'An iron sword. Monsters fear its edge.',
+        attack:20,
+        defense:0,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 9,
+        name:'Iron Shield',
+        smallname:'Shield',
+        description:'An iron shield. Some actual protection.',
+        attack:0,
+        defense:15,
+        right:'no',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 10,
+        name:'Iron Greatsword',
+        smallname:'Greatsword',
+        description:'A large iron greatsword. This must be heavy.',
+        attack:40,
+        defense:0,
+        right:'yes',
+        twohand:'yes',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 11,
+        name:'Celestial Dagger',
+        smallname:'Dagger',
+        description:'A blessed dagger. One must wonder where a monster got it.',
+        attack:50,
+        defense:5,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/dagger-med.png'
+    },
+    {
+        id: 12,
+        name:'Forest Sword',
+        smallname:'Sword',
+        description:'The power of nature is in this sword.',
+        attack:45,
+        defense:20,
+        right:'yes',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 13,
+        name:'Steadfast Shield',
+        smallname:'Shield',
+        description:'This shield almost has a will of its own, moving to protect its wielder.',
+        attack:0,
+        defense:50,
+        right:'no',
+        twohand:'no',
+        level:1,
+        image:'images/sword-med.png'
+    },
+    {
+        id: 14,
+        name:'Reaver Greatsword',
+        smallname:'Greatsword',
+        description:'A large demonic greatsword.',
+        attack:150,
+        defense:0,
+        right:'yes',
+        twohand:'yes',
+        level:1,
+        image:'images/sword-med.png'
+    }
+]
+const monsters = [
+    {
+        id: 1,
+        name:'Goblin Scout',
+        description:'A small, weak goblin. Relies on slashing attacks.',
+        attack:1,
+        defense:1,
+        crush:0,
+        slash:100,
+        pierce:0,
+        health:5,
+        level:1,
+        drop:3,
+        chance:10
+    },
+    {
+        id: 2,
+        name:'Goblin Duelist',
+        description:'A small, weak goblin. Relies on piercing attacks.',
+        attack:1,
+        defense:1,
+        crush:0,
+        slash:0,
+        pierce:100,
+        health:5,
+        level:1,
+        drop:3,
+        chance:10
+    },
+    {
+        id: 3,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:1,
+        drop:5,
+        chance:10
+    }
+]
+function weaponMain(weapon) {
+    return `<div class="equipped">
+                <img src="${weapon.image}">
+                <p>${weapon.smallname}</p>
+            </div>`
+}
+function weaponInv(weapon) {
+    return `<div class="item">
+                <div class="itemequip">
+                    <h3>${weapon.name}</h3>
+                    <button class="equip" data-id="${weapon.id}">Equip</button>
+                </div>
+                <p>${weapon.description}</p>
+            </div>`
+}
+function monsterTemplate(monster) {
+    return `<h3>${monster.name}</h3>
+            <p id=encounter-p>${monster.description}</p>
+            <p id="encounter-hp">${monster.health}/${monster.health}</p>`
+}
+function combat(damage, defense) {
+    if (damage - defense >= 0) {
+        return damage - defense;
+    }else {
+        return 0;
+    }
+}
+function monstchoice(monster) {
+    const crush = monster.crush;
+    const slash = monster.slash;
+    const rand = Math.random() * 100;
+    if (rand < crush) {
+        return "crush";
+    }else if (rand < crush + slash) {
+        return "slash";
+    }else {
+        return "pierce";
+    }
+}
+function found() {
+    const list = JSON.parse(localStorage.getItem('weaponList'));
+    const find = weapons.filter(function(item) {
+        return list[item.id] == 'yes';
+    })
+    return find;
+}
+function equipped() {
+    const equip = JSON.parse(localStorage.getItem('equipped'));
+    const find = weapons.filter(function(item) {
+        if (equip.right == 1 && equip.left == 1) {
+            return item.id == equip.right;
+        }else if (equip.right == 1) {
+            return item.id == equip.left;
+        }else if (equip.left == 1) {
+            return item.id == equip.right;
+        }else {
+            return item.id == equip.right || item.id == equip.left;
+        }
+    })
+    return find;
+}
+function equipmentTemplate(weapon) {
+    return `<img src="${weapon.image}">`
+}
+function monsterPicker() {
+    const current = Math.floor(Math.random() * 3 + 1);
+    localStorage.setItem('current', current);
+    return;
+}
+const current = localStorage.getItem('current');
+const active = monsters[current - 1];
+const attack = document.querySelector("#attack");
+const dodge = document.querySelector("#dodge");
+const defend = document.querySelector("#defend");
+//attack.addEventListener("click", function() {
+//    const monstattack = monstchoice(active);
+//    if (monstattack == "crush"){
+//        
+//    }else if (monstattack == "slash"){
+//        
+//    }else {
+//        
+//    }
+//})
+//dodge.addEventListener("click", function() {
+//    const monstattack = monstchoice(active);
+//    if (monstattack == "crush"){
+//
+//    }else if (monstattack == "slash"){
+//
+//    }else {
+//        
+//    }
+//})
+//defend.addEventListener("click", function() {
+//    const monstattack = monstchoice(active);
+//    if (monstattack == "crush"){
+//
+//    }else if (monstattack == "slash"){
+//
+//    }else {
+//        
+//    }
+//})
+const mainHTML = equipped().map(weaponMain).join("");
+const invHTML = found().map(weaponInv).join("");
+const mainWeap = document.querySelector("#equipment");
+const invWeap = document.querySelector("#inventory");
+const mainMonst = document.querySelector("#encounter");
+const dialog = document.querySelector("#equipping");
+if (mainWeap) {
+    mainWeap.innerHTML = `<h3>Equipped:</h3>` + mainHTML;
+}
+if (invWeap) {
+    invWeap.innerHTML = invHTML;
+    let equipWeapon;
+    const message = document.querySelector("#message");
+    invWeap.querySelectorAll(".equip").forEach(function(button) {
+        button.addEventListener("click", function(event) {
+            equipWeapon = event.currentTarget.dataset.id;
+            dialog.showModal();
+            const weapId = weapons[equipWeapon - 1];
+            if (weapId.twohand == 'yes') {
+                message.textContent = "This weapon can only be wielded in both hands.";
+            }
+            const equip = JSON.parse(localStorage.getItem('equipped'));
+            const left = document.querySelector("#left");
+            const right = document.querySelector("#right");
+            const lefty = weapons[equip.left - 1];
+            const righty = weapons[equip.right - 1];
+            left.innerHTML = equipmentTemplate(lefty);
+            right.innerHTML = equipmentTemplate(righty);
+        });
+    });
+    document.querySelector("#right").addEventListener("click", function() {
+        const weapId = weapons[equipWeapon - 1];
+        if (weapId.right == 'no') {
+            message.textContent = "You cannot equip this in your right hand.";
+        }else if (weapId.twohand == 'yes'){
+            const equip = {right: equipWeapon, left: equipWeapon};
+            localStorage.setItem('equipped', JSON.stringify(equip));
+            message.textContent = "Choose a hand to equip this weapon in.";
+            dialog.close();
+        }else {
+            const equip = JSON.parse(localStorage.getItem('equipped'));
+            equip.right = equipWeapon;
+            const twoCheck = weapons[equip.left - 1]
+            if (twoCheck.twohand == 'yes') {
+                equip.left = 1;
+            };
+            if (equip.left == equipWeapon) {
+                equip.left = 1;
+            };
+            localStorage.setItem('equipped', JSON.stringify(equip));
+            message.textContent = "Choose a hand to equip this weapon in.";
+            dialog.close();
+        }
+    })
+    document.querySelector("#left").addEventListener("click", function() {
+        const weapId = weapons[equipWeapon - 1];
+        if (weapId.twohand == 'yes') {
+            const equip = {right: equipWeapon, left: equipWeapon};
+            localStorage.setItem('equipped', JSON.stringify(equip));
+            message.textContent = "Choose a hand to equip this weapon in.";
+            dialog.close();
+        }else {
+            const equip = JSON.parse(localStorage.getItem('equipped'));
+            equip.left = equipWeapon;
+            const twoCheck = weapons[equip.right - 1]
+            if (twoCheck.twohand == 'yes') {
+                equip.right = 1;
+            };
+            if (equip.right == equipWeapon) {
+                equip.right = 1;
+            };
+            localStorage.setItem('equipped', JSON.stringify(equip));
+            message.textContent = "Choose a hand to equip this weapon in.";
+            dialog.close();
+        }
+    })
+    document.querySelector("#close").addEventListener("click", function() {
+        message.textContent = "Choose a hand to equip this weapon in.";
+        dialog.close();
+    })
+}
+if (mainMonst) {
+    mainMonst.innerHTML = monsterTemplate(active);
+}
