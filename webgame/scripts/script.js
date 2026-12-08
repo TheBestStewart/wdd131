@@ -306,17 +306,17 @@ function monsterPicker() {
 }
 function currentMonster() {
     const current = localStorage.getItem('current');
-    return current;
+    const monst = monsters[current - 1];
+    return monst;
 }
 function monsterDrop() {
     const current = currentMonster();
-    const monst = monsters[current - 1];
-    const drop = monst.drop;
+    const drop = current.drop;
     const wpnlist = JSON.parse(localStorage.getItem('weaponList'));
     if (wpnlist[drop] == 'yes') {
         return;
     }else {
-        const math = Math.floor(Math.random() * monst.chance + 1);
+        const math = Math.floor(Math.random() * current.chance + 1);
         if (math == 1) {
             wpnlist[drop] = 'yes';
             localStorage.setItem('weaponList', JSON.stringify(wpnlist));
@@ -327,7 +327,7 @@ function monsterDrop() {
     }
 }
 const current = localStorage.getItem('current');
-const active = monsters[current - 1];
+const active = currentMonster();
 const attack = document.querySelector("#attack");
 const dodge = document.querySelector("#dodge");
 const defend = document.querySelector("#defend");
