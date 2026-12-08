@@ -326,41 +326,82 @@ function monsterDrop() {
         }
     }
 }
+function weaponAttack() {
+    const equip = JSON.parse(localStorage.getItem('equipped'));
+    let damage = 0;
+    if (equip.left == 1 && equip.right != 1) {
+        damage = weapons[equip.right - 1].attack;
+    }else if (equip.right == 1 && equip.left != 1){
+        damage = weapons[equip.left - 1].attack;
+    }else {
+        damage = parseInt(equip.right, 10) + parseInt(equip.left, 10);
+    }
+    return damage;
+}
 const current = localStorage.getItem('current');
-const active = currentMonster();
-const attack = document.querySelector("#attack");
-const dodge = document.querySelector("#dodge");
-const defend = document.querySelector("#defend");
-//attack.addEventListener("click", function() {
-//    const monstattack = monstchoice(active);
-//    if (monstattack == "crush"){
-//        
-//    }else if (monstattack == "slash"){
-//        
-//    }else {
-//        
-//    }
-//})
-//dodge.addEventListener("click", function() {
-//    const monstattack = monstchoice(active);
-//    if (monstattack == "crush"){
-//
-//    }else if (monstattack == "slash"){
-//
-//    }else {
-//        
-//    }
-//})
-//defend.addEventListener("click", function() {
-//    const monstattack = monstchoice(active);
-//    if (monstattack == "crush"){
-//
-//    }else if (monstattack == "slash"){
-//
-//    }else {
-//        
-//    }
-//})
+const attackBtn = document.querySelector("#attackBtn");
+const dodgeBtn = document.querySelector("#dodgeBtn");
+const defendBtn = document.querySelector("#defendBtn");
+if (attackBtn) {
+    attackBtn.addEventListener("click", function() {
+        const active = currentMonster();
+        const monstattack = monstchoice(active);
+        const mDmg = active.attack;
+        const wpnAtk = weaponAttack();
+        let trueAtk = 0;
+        let mAtk = 0;
+        if (monstattack == "crush"){
+            trueAtk = wpnAtk * 2;
+            mAtk = Math.floor(mDmg / 2);
+        }else {
+            trueAtk = wpnAtk;
+            mAtk = mDmg;
+        }
+        console.log(trueAtk, mAtk);
+        return;
+    })
+}
+if (dodgeBtn) {
+    dodgeBtn.addEventListener("click", function() {
+        const active = currentMonster();
+        const monstattack = monstchoice(active);
+        const mDmg = active.attack;
+        const wpnAtk = weaponAttack();
+        let trueAtk = 0;
+        let mAtk = 0;
+        if (monstattack == "crush"){
+            trueAtk = wpnAtk;
+            mAtk = mDmg;
+        }else if (monstattack == "slash"){
+            trueAtk = Math.floor(wpnAtk / 2);
+            mAtk = mDmg * 2;
+        }else {
+            trueAtk = wpnAtk * 2;
+            mAtk = Math.floor(mDmg / 2);
+        }
+        console.log(trueAtk, mAtk);
+        return;
+    })
+}
+if (defendBtn) {
+    defendBtn.addEventListener("click", function() {
+        const active = currentMonster();
+        const monstattack = monstchoice(active);
+        const mDmg = active.attack;
+        const wpnAtk = weaponAttack();
+        let trueAtk = 0;
+        let mAtk = 0;
+        if (monstattack == "slash"){
+            trueAtk = wpnAtk * 2;
+            mAtk = Math.floor(mDmg / 2);
+        }else {
+            trueAtk = Math.floor(wpnAtk / 2);
+            mAtk = mDmg * 2;
+        }
+        console.log(trueAtk, mAtk);
+        return;
+    })
+}
 const mainHTML = equipped().map(weaponMain).join("");
 const invHTML = found().map(weaponInv).join("");
 const mainWeap = document.querySelector("#equipment");
@@ -377,6 +418,7 @@ if (invWeap) {
     invWeap.querySelectorAll(".equip").forEach(function(button) {
         button.addEventListener("click", function(event) {
             equipWeapon = event.currentTarget.dataset.id;
+            weaponAttack();
             dialog.showModal();
             const weapId = weapons[equipWeapon - 1];
             if (weapId.twohand == 'yes') {
@@ -443,5 +485,6 @@ if (invWeap) {
     })
 }
 if (mainMonst) {
+    const active = currentMonster();
     mainMonst.innerHTML = monsterTemplate(active);
 }
