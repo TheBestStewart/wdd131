@@ -7,20 +7,6 @@
 //localStorage.setItem('user', JSON.stringify(user));
 //const getUser = JSON.parse(localStorage.getItem('user'));
 //console.log(getUser.name);
-if (localStorage.getItem('first') == 1) {
-    
-}else {
-    const weaponlist = {1: 'yes', 2: 'yes', 3: 'no', 4: 'no', 5: 'no', 6: 'no', 7: 'no', 8: 'no', 9: 'no', 10: 'no', 11: 'no', 12: 'no', 13: 'no', 14: 'no'};
-    const equip = {right: 1, left: 1};
-    localStorage.setItem('weaponList', JSON.stringify(weaponlist));
-    localStorage.setItem('equipped', JSON.stringify(equip));
-    localStorage.setItem('first', 1)
-}
-if (localStorage.getItem('current') != null) {
-
-}else {
-    monsterPicker();
-}
 const weapons = [
     {
         id: 1,
@@ -235,6 +221,16 @@ const monsters = [
         chance:10
     }
 ]
+if (localStorage.getItem('first') == 1) {
+    
+}else {
+    reset();
+}
+if (localStorage.getItem('current') != null) {
+
+}else {
+    monsterPicker();
+}
 function weaponMain(weapon) {
     return `<div class="equipped">
                 <img src="${weapon.image}">
@@ -252,8 +248,11 @@ function weaponInv(weapon) {
 }
 function monsterTemplate(monster) {
     return `<h3>${monster.name}</h3>
-            <p id=encounter-p>${monster.description}</p>
-            <p id="encounter-hp">${monster.health}/${monster.health}</p>`
+            <p id="encounter-p">${monster.description}</p>
+            <div class="barr">
+                <p id="encounter-hp">0/0</p>
+                <div class="bar"><div id="mhp" class="fill"></div></div>
+            </div>`
 }
 function combat(damage, defense) {
     if (damage - defense >= 0) {
@@ -302,29 +301,51 @@ function equipmentTemplate(weapon) {
 function monsterPicker() {
     const current = Math.floor(Math.random() * 3 + 1);
     localStorage.setItem('current', current);
-    return;
+    const monst = monsters[current - 1];
+    const health = monst.health;
+    localStorage.setItem('mMaxHP', health);
+    localStorage.setItem('mNowHP', health);
 }
 function currentMonster() {
     const current = localStorage.getItem('current');
     const monst = monsters[current - 1];
     return monst;
 }
+function reset() {
+    const weaponlist = {1: 'yes', 2: 'yes', 3: 'no', 4: 'no', 5: 'no', 6: 'no', 7: 'no', 8: 'no', 9: 'no', 10: 'no', 11: 'no', 12: 'no', 13: 'no', 14: 'no'};
+    const equip = {right: 1, left: 1};
+    localStorage.setItem('weaponList', JSON.stringify(weaponlist));
+    localStorage.setItem('equipped', JSON.stringify(equip));
+    localStorage.setItem('pMaxHP', 30);
+    localStorage.setItem('pNowHP', 30);
+    localStorage.setItem('pMaxMP', 5);
+    localStorage.setItem('pNowMP', 5);
+    localStorage.setItem('first', 1)
+    monsterPicker();
+    monstDisplay();
+    mHPDisplay();
+    pHPDisplay();
+    MPDisplay();
+    mainWeapon();
+}
 function monsterDrop() {
     const current = currentMonster();
     const drop = current.drop;
     const wpnlist = JSON.parse(localStorage.getItem('weaponList'));
     if (wpnlist[drop] == 'yes') {
-        return;
     }else {
         const math = Math.floor(Math.random() * current.chance + 1);
         if (math == 1) {
             wpnlist[drop] = 'yes';
             localStorage.setItem('weaponList', JSON.stringify(wpnlist));
-            return;
         }else {
-            return;
         }
     }
+}
+function monstDisplay() {
+    const mainMonst = document.querySelector("#encounter");
+    const active = currentMonster();
+    mainMonst.innerHTML = monsterTemplate(active);
 }
 function weaponAttack() {
     const equip = JSON.parse(localStorage.getItem('equipped'));
@@ -343,6 +364,73 @@ function weaponDefense() {
     const equip = JSON.parse(localStorage.getItem('equipped'));
     const defense = parseInt(weapons[equip.right - 1].defense, 10) + parseInt(weapons[equip.left - 1].defense, 10);
     return defense;
+}
+function mainWeapon() {
+    const mainHTML = equipped().map(weaponMain).join("");
+    const mainWeap = document.querySelector("#equipment");
+    if (mainWeap) {
+        mainWeap.innerHTML = `<h3>Equipped:</h3>` + mainHTML;
+    }
+}
+function monsterDamage(atk) {
+    const health = JSON.parse(localStorage.getItem('mNowHP'));
+    const trueHP = health - atk;
+    if (trueHP <= 0) {
+        monsterDrop();
+        monsterPicker();
+        monstDisplay();
+        mHPDisplay();
+    }else {
+        localStorage.setItem('mNowHP', trueHP);
+    }
+}
+function playerDamage(atk) {
+    const health = JSON.parse(localStorage.getItem('pNowHP'));
+    const trueHP = health - atk;
+    localStorage.setItem('pNowHP', trueHP);
+    if (trueHP <= 0) {
+        reset();
+    }
+}
+function barCalc(selected, now, max) {
+    const bar = document.querySelector(selected);
+    const math = Math.max(0, Math.min(100, (now / max) * 100));
+    bar.style.width = `${math}%`;
+}
+function mHPDisplay() {
+    const mHP = document.querySelector('#encounter-hp');
+    const now = JSON.parse(localStorage.getItem('mNowHP'));
+    const max = JSON.parse(localStorage.getItem('mMaxHP'));
+    const display = `${now}/${max}`;
+    mHP.innerHTML = display;
+    barCalc('#mhp', now, max);
+}
+function pHPDisplay() {
+    const pHP = document.querySelector('#player-hp');
+    const now = JSON.parse(localStorage.getItem('pNowHP'));
+    const max = JSON.parse(localStorage.getItem('pMaxHP'));
+    const display = `${now}/${max}`;
+    pHP.innerHTML = display;
+    barCalc('#php', now, max);
+}
+function MPDisplay() {
+    const pMP = document.querySelector('#player-mp');
+    const now = JSON.parse(localStorage.getItem('pNowMP'));
+    const max = JSON.parse(localStorage.getItem('pMaxMP'));
+    const display = `${now}/${max}`;
+    pMP.innerHTML = display;
+    barCalc('#pmp', now, max);
+
+}
+function MPCalculation(val) {
+    const MP = JSON.parse(localStorage.getItem('pNowMP'));
+    const mMP = JSON.parse(localStorage.getItem('pMaxMP'));
+    const nMP = MP + val;
+    if (nMP > mMP) {
+    }else {
+        localStorage.setItem('pNowMP', nMP)
+        MPDisplay();
+    }
 }
 const current = localStorage.getItem('current');
 const attackBtn = document.querySelector("#attackBtn");
@@ -364,8 +452,15 @@ if (attackBtn) {
             trueAtk = wpnAtk;
             mAtk = (mDmg - wpnDef);
         }
-        console.log(trueAtk, mAtk);
-        return;
+        const MP = JSON.parse(localStorage.getItem('pNowMP'));
+        if (MP != 0) {
+            monsterDamage(trueAtk);
+            playerDamage(mAtk);
+            MPCalculation(-1);
+            pHPDisplay();
+            monstDisplay();
+            mHPDisplay();
+        }
     })
 }
 if (dodgeBtn) {
@@ -387,8 +482,11 @@ if (dodgeBtn) {
             trueAtk = wpnAtk * 2;
             mAtk = Math.floor((mDmg - wpnDef) / 2);
         }
-        console.log(trueAtk, mAtk);
-        return;
+        monsterDamage(trueAtk);
+        playerDamage(mAtk);
+        pHPDisplay();
+        monstDisplay();
+        mHPDisplay();
     })
 }
 if (defendBtn) {
@@ -407,19 +505,19 @@ if (defendBtn) {
             trueAtk = Math.floor(wpnAtk / 2);
             mAtk = (mDmg - wpnDef) * 2;
         }
-        console.log(trueAtk, mAtk);
-        return;
+        monsterDamage(trueAtk);
+        playerDamage(mAtk);
+        MPCalculation(1);
+        pHPDisplay();
+        monstDisplay();
+        mHPDisplay();
     })
 }
-const mainHTML = equipped().map(weaponMain).join("");
 const invHTML = found().map(weaponInv).join("");
-const mainWeap = document.querySelector("#equipment");
 const invWeap = document.querySelector("#inventory");
 const mainMonst = document.querySelector("#encounter");
 const dialog = document.querySelector("#equipping");
-if (mainWeap) {
-    mainWeap.innerHTML = `<h3>Equipped:</h3>` + mainHTML;
-}
+mainWeapon();
 if (invWeap) {
     invWeap.innerHTML = invHTML;
     let equipWeapon;
@@ -494,6 +592,8 @@ if (invWeap) {
     })
 }
 if (mainMonst) {
-    const active = currentMonster();
-    mainMonst.innerHTML = monsterTemplate(active);
+    monstDisplay();
+    mHPDisplay();
+    pHPDisplay();
+    MPDisplay();
 }

@@ -25,7 +25,10 @@
         <article id="encounter">
             <h3>Sample</h3>
             <p id="encounter-p">If you're seeing this, something broke. This is placeholder text.</p>
-            <p id="encounter-hp">0/0</p>
+            <div class="barr">
+                <p id="encounter-hp">0/0</p>
+                <div class="bar"><div id="mhp" class="fill"></div></div>
+            </div>
         </article>
         <article id="player">
             <h3>Player Name</h3>
@@ -34,8 +37,14 @@
                 <button id="dodgeBtn">Dodge</button>
                 <button id="defendBtn">Defend</button>
             </div>
-            <p id="player-hp">30/30</p>
-            <p id="player-mp">10/10</p>
+            <div class="barr">
+                <p id="player-hp">30/30</p>
+                <div class="bar"><div id="php" class="fill"></div></div>
+            </div>
+            <div class="barr">
+                <p id="player-mp">10/10</p>
+                <div class="bar"><div id="pmp" class="fill"></div></div>
+            </div>
         </article>
         <article id="equipment">
             <h3>Equipped:</h3>
