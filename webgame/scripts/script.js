@@ -219,10 +219,178 @@ const monsters = [
         level:1,
         drop:5,
         chance:10
+    },
+    {
+        id: 4,
+        name:'Goblin Warrior',
+        description:'A small, weak goblin. It boasts surprising defense.',
+        attack:1,
+        defense:3,
+        crush:10,
+        slash:60,
+        pierce:30,
+        health:10,
+        level:2,
+        drop:4,
+        chance:20
+    },
+    {
+        id: 5,
+        name:'Goblin Stalker',
+        description:'A small, weak goblin. It strikes from the shadows.',
+        attack:3,
+        defense:1,
+        crush:0,
+        slash:30,
+        pierce:70,
+        health:8,
+        level:2,
+        drop:3,
+        chance:20
+    },
+    {
+        id: 6,
+        name:'Goblin Berserker',
+        description:'A small, weak goblin. Wields a large greatsword.',
+        attack:5,
+        defense:0,
+        crush:10,
+        slash:90,
+        pierce:0,
+        health:15,
+        level:2,
+        drop:6,
+        chance:20
+    },
+    {
+        id: 7,
+        name:'Goblin Chief',
+        description:'This is a large goblin. To call it weak would be a lie.',
+        attack:5,
+        defense:3,
+        crush:50,
+        slash:50,
+        pierce:0,
+        health:30,
+        level:25,
+        drop:6,
+        chance:100
+    },
+    {
+        id: 8,
+        name:'Goblin Chief',
+        description:'This is a large goblin. To call it weak would be a lie.',
+        attack:5,
+        defense:3,
+        crush:50,
+        slash:50,
+        pierce:0,
+        health:30,
+        level:25,
+        drop:6,
+        chance:100
+    },
+    {
+        id: 9,
+        name:'Goblin Chief',
+        description:'This is a large goblin. To call it weak would be a lie.',
+        attack:5,
+        defense:3,
+        crush:50,
+        slash:50,
+        pierce:0,
+        health:30,
+        level:25,
+        drop:6,
+        chance:100
+    },
+    {
+        id: 10,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:4,
+        drop:5,
+        chance:10
+    },
+    {
+        id: 11,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:4,
+        drop:5,
+        chance:10
+    },
+    {
+        id: 12,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:4,
+        drop:5,
+        chance:10
+    },
+    {
+        id: 13,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:5,
+        drop:5,
+        chance:10
+    },
+    {
+        id: 14,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:5,
+        drop:5,
+        chance:10
+    },
+    {
+        id: 15,
+        name:'Goblin Brute',
+        description:'A small, weak goblin. Relies on crushing attacks.',
+        attack:1,
+        defense:1,
+        crush:100,
+        slash:0,
+        pierce:0,
+        health:5,
+        level:5,
+        drop:5,
+        chance:10
     }
 ]
 if (localStorage.getItem('first') == 1) {
-    
+
 }else {
     reset();
 }
@@ -261,15 +429,56 @@ function combat(damage, defense) {
         return 0;
     }
 }
+function level(amount) {
+    const exto = JSON.parse(localStorage.getItem('exToLvl'));
+    let curex = JSON.parse(localStorage.getItem('nowXP'));
+    curex += amount;
+    if (curex >= exto) {
+        const rem = curex - exto;
+        localStorage.setItem('nowXP', rem);
+        if (amount != 0) {
+            outputAdd(`You gained ${amount} experience.`)
+        }
+        levelUp();
+        const newEx = Math.floor(exto * 1.6);
+        localStorage.setItem('exToLvl', newEx);
+        level(0);
+    }else {
+        localStorage.setItem('nowXP', curex);
+        if (amount != 0) {
+            outputAdd(`You gained ${amount} experience.`)
+        }
+    }
+}
+function levelUp() {
+    const hp = JSON.parse(localStorage.getItem('pMaxHP'));
+    const mp = JSON.parse(localStorage.getItem('pMaxMP'));
+    const lvl = JSON.parse(localStorage.getItem('pLvl'));
+    if (lvl < 6) {
+        localStorage.setItem('pLvl', lvl + 1);
+    }
+    const newHP = hp + 5;
+    const newMP = mp + 1;
+    localStorage.setItem('pNowHP', newHP);
+    localStorage.setItem('pMaxHP', newHP);
+    localStorage.setItem('pNowMP', newMP);
+    localStorage.setItem('pMaxMP', newMP);
+    pHPDisplay();
+    MPDisplay();
+    outputAdd(`You leveled up! Your HP increased to ${newHP} and your MP increased to ${newMP}.`)
+}
 function monstchoice(monster) {
     const crush = monster.crush;
     const slash = monster.slash;
     const rand = Math.random() * 100;
-    if (rand < crush) {
+    if (rand <= crush) {
+        localStorage.setItem('choice', 'crushing');
         return "crush";
-    }else if (rand < crush + slash) {
+    }else if (rand <= crush + slash) {
+        localStorage.setItem('choice', 'slashing');
         return "slash";
     }else {
+        localStorage.setItem('choice', 'piercing');
         return "pierce";
     }
 }
@@ -299,12 +508,23 @@ function equipmentTemplate(weapon) {
     return `<img src="${weapon.image}">`
 }
 function monsterPicker() {
-    const current = Math.floor(Math.random() * 3 + 1);
+    const level = JSON.parse(localStorage.getItem('pLvl'));
+    const current = Math.floor(Math.random() * 3 + 1) + ((level - 1) * 3);
     localStorage.setItem('current', current);
     const monst = monsters[current - 1];
     const health = monst.health;
     localStorage.setItem('mMaxHP', health);
     localStorage.setItem('mNowHP', health);
+    outputAdd(`A ${monst.name} appeared.`);
+}
+function outputAdd(addition) {
+    const output = document.querySelector('#output-box');
+    const add = `<p>${addition}</p>`;
+    output.innerHTML += add;
+    output.scrollTop = output.scrollHeight;
+    let inner = localStorage.getItem('inner') || '';
+    inner += add;
+    localStorage.setItem('inner', inner);
 }
 function currentMonster() {
     const current = localStorage.getItem('current');
@@ -312,14 +532,21 @@ function currentMonster() {
     return monst;
 }
 function reset() {
+    localStorage.clear();
     const weaponlist = {1: 'yes', 2: 'yes', 3: 'no', 4: 'no', 5: 'no', 6: 'no', 7: 'no', 8: 'no', 9: 'no', 10: 'no', 11: 'no', 12: 'no', 13: 'no', 14: 'no'};
     const equip = {right: 1, left: 1};
+    const output = document.querySelector('#output-box');
+    output.innerHTML = ``;
+    outputAdd('Welcome!');
     localStorage.setItem('weaponList', JSON.stringify(weaponlist));
     localStorage.setItem('equipped', JSON.stringify(equip));
     localStorage.setItem('pMaxHP', 30);
     localStorage.setItem('pNowHP', 30);
     localStorage.setItem('pMaxMP', 5);
     localStorage.setItem('pNowMP', 5);
+    localStorage.setItem('nowXP', 0);
+    localStorage.setItem('exToLvl', 10);
+    localStorage.setItem('pLvl', 1);
     localStorage.setItem('first', 1)
     monsterPicker();
     monstDisplay();
@@ -338,6 +565,7 @@ function monsterDrop() {
         if (math == 1) {
             wpnlist[drop] = 'yes';
             localStorage.setItem('weaponList', JSON.stringify(wpnlist));
+            outputAdd(`The ${current.name} dropped a ${weapons[drop - 1].name}`)
         }else {
         }
     }
@@ -375,22 +603,30 @@ function mainWeapon() {
 function monsterDamage(atk) {
     const health = JSON.parse(localStorage.getItem('mNowHP'));
     const trueHP = health - atk;
+    const active = currentMonster();
     if (trueHP <= 0) {
+        outputAdd(`You hit the ${active.name} for ${atk} damage, killing it.`)
+        level(active.level);
         monsterDrop();
         monsterPicker();
         monstDisplay();
         mHPDisplay();
     }else {
         localStorage.setItem('mNowHP', trueHP);
+        outputAdd(`You hit the ${active.name} for ${atk} damage.`)
     }
 }
 function playerDamage(atk) {
     const health = JSON.parse(localStorage.getItem('pNowHP'));
     const trueHP = health - atk;
+    const active = currentMonster();
+    const choice = localStorage.getItem('choice');
     localStorage.setItem('pNowHP', trueHP);
+    outputAdd(`The ${active.name} hit you with a ${choice} attack for ${atk} damage.`)
     if (trueHP <= 0) {
         reset();
     }
+    return trueHP;
 }
 function barCalc(selected, now, max) {
     const bar = document.querySelector(selected);
@@ -454,12 +690,19 @@ if (attackBtn) {
         }
         const MP = JSON.parse(localStorage.getItem('pNowMP'));
         if (MP != 0) {
-            monsterDamage(trueAtk);
-            playerDamage(mAtk);
             MPCalculation(-1);
-            pHPDisplay();
-            monstDisplay();
-            mHPDisplay();
+            setTimeout(function () {
+                const dead = playerDamage(mAtk);
+                if (dead <= 0) {
+                }else {
+                    setTimeout(function () {
+                        monsterDamage(trueAtk);
+                        pHPDisplay();
+                        monstDisplay();
+                        mHPDisplay();
+                    }, 200)
+                }
+        }, 100)
         }
     })
 }
@@ -482,11 +725,18 @@ if (dodgeBtn) {
             trueAtk = wpnAtk * 2;
             mAtk = Math.floor((mDmg - wpnDef) / 2);
         }
-        monsterDamage(trueAtk);
-        playerDamage(mAtk);
-        pHPDisplay();
-        monstDisplay();
-        mHPDisplay();
+        setTimeout(function () {
+            const dead = playerDamage(mAtk);
+            if (dead <= 0) {
+            }else {
+                setTimeout(function () {
+                    monsterDamage(trueAtk);
+                    pHPDisplay();
+                    monstDisplay();
+                    mHPDisplay();
+                }, 200)
+            }
+        }, 100)
     })
 }
 if (defendBtn) {
@@ -505,12 +755,19 @@ if (defendBtn) {
             trueAtk = Math.floor(wpnAtk / 2);
             mAtk = (mDmg - wpnDef) * 2;
         }
-        monsterDamage(trueAtk);
-        playerDamage(mAtk);
-        MPCalculation(1);
-        pHPDisplay();
-        monstDisplay();
-        mHPDisplay();
+        setTimeout(function () {
+            const dead = playerDamage(mAtk);
+            if (dead <= 0) {
+            }else {
+                setTimeout(function () {
+                    MPCalculation(1);
+                    monsterDamage(trueAtk);
+                    pHPDisplay();
+                    monstDisplay();
+                    mHPDisplay();
+                }, 200)
+            }
+        }, 100)
     })
 }
 const invHTML = found().map(weaponInv).join("");
@@ -596,4 +853,8 @@ if (mainMonst) {
     mHPDisplay();
     pHPDisplay();
     MPDisplay();
+    const inner = localStorage.getItem('inner');
+    const output = document.querySelector('#output-box');
+    output.innerHTML = inner;
+    output.scrollTop = output.scrollHeight;
 }
