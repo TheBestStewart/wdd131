@@ -190,7 +190,7 @@ const monsters = [
         health:5,
         level:1,
         drop:3,
-        chance:10
+        chance:20
     },
     {
         id: 2,
@@ -204,7 +204,7 @@ const monsters = [
         health:5,
         level:1,
         drop:3,
-        chance:10
+        chance:20
     },
     {
         id: 3,
@@ -218,7 +218,7 @@ const monsters = [
         health:5,
         level:1,
         drop:5,
-        chance:10
+        chance:20
     },
     {
         id: 4,
@@ -232,7 +232,7 @@ const monsters = [
         health:10,
         level:2,
         drop:4,
-        chance:20
+        chance:50
     },
     {
         id: 5,
