@@ -1,8 +1,10 @@
-main {
-    grid-template-columns: none;
-    overflow: scroll;
-}
-#inventory {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+@media(min-width: 700px) {
+    main {
+        grid-template-columns: none;
+        overflow: scroll;
+    }
+    #inventory {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
 }
