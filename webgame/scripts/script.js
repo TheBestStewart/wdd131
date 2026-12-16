@@ -747,6 +747,7 @@ function reset() {
     const weaponlist = {1: 'yes', 2: 'yes', 3: 'no', 4: 'no', 5: 'no', 6: 'no', 7: 'no', 8: 'no', 9: 'no', 10: 'no', 11: 'no', 12: 'no', 13: 'no', 14: 'no'};
     const equip = {right: 1, left: 1};
     const output = document.querySelector('#output-box');
+    click = 'y';
     output.innerHTML = ``;
     outputAdd('Welcome!');
     localStorage.setItem('weaponList', JSON.stringify(weaponlist));
@@ -772,8 +773,8 @@ function monsterDrop() {
     const wpnlist = JSON.parse(localStorage.getItem('weaponList'));
     if (wpnlist[drop] == 'yes') {
     }else {
-        const math = Math.floor(Math.random() * current.chance + 1);
-        if (math == 1) {
+        const math = current.chance;
+        if (math == 100) {
             wpnlist[drop] = 'yes';
             localStorage.setItem('weaponList', JSON.stringify(wpnlist));
             outputAdd(`The ${current.name} dropped a ${weapons[drop - 1].name}`)
