@@ -295,4 +295,8 @@ p {
   #output-box {
     max-height: 36.5vh;
   }
+  #help-box {
+    font-size: 1em;
+    padding: 1em 0;
+  }
 }
