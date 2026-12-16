@@ -7,6 +7,7 @@
 //localStorage.setItem('user', JSON.stringify(user));
 //const getUser = JSON.parse(localStorage.getItem('user'));
 //console.log(getUser.name);
+let click = 'y';
 const weapons = [
     {
         id: 1,
@@ -24,7 +25,7 @@ const weapons = [
         id: 2,
         name:'Wooden Dagger',
         smallname:'Dagger',
-        description:'A small wooden dagger. It is easily swung around, though it is not very strong.',
+        description:'A small wooden dagger. It is not very strong.',
         attack:5,
         defense:0,
         right:'yes',
@@ -54,7 +55,7 @@ const weapons = [
         right:'no',
         twohand:'no',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/shield-med.png'
     },
     {
         id: 5,
@@ -66,19 +67,19 @@ const weapons = [
         right:'yes',
         twohand:'no',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/club-med.png'
     },
     {
         id: 6,
         name:'Wooden Greatsword',
         smallname:'Greatsword',
         description:'A large wooden greatsword.',
-        attack:12,
+        attack:6,
         defense:0,
         right:'yes',
         twohand:'yes',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/greatsword-med.png'
     },
     {
         id: 7,
@@ -114,19 +115,19 @@ const weapons = [
         right:'no',
         twohand:'no',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/shield-med.png'
     },
     {
         id: 10,
         name:'Iron Greatsword',
         smallname:'Greatsword',
         description:'A large iron greatsword. This must be heavy.',
-        attack:40,
+        attack:20,
         defense:0,
         right:'yes',
         twohand:'yes',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/greatsword-med.png'
     },
     {
         id: 11,
@@ -156,25 +157,25 @@ const weapons = [
         id: 13,
         name:'Steadfast Shield',
         smallname:'Shield',
-        description:'This shield almost has a will of its own, moving to protect its wielder.',
+        description:'This shield has a will of its own, moving to protect its wielder.',
         attack:0,
         defense:50,
         right:'no',
         twohand:'no',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/shield-med.png'
     },
     {
         id: 14,
         name:'Reaver Greatsword',
         smallname:'Greatsword',
         description:'A large demonic greatsword.',
-        attack:150,
+        attack:80,
         defense:0,
         right:'yes',
         twohand:'yes',
         level:1,
-        image:'images/sword-med.png'
+        image:'images/greatsword-med.png'
     }
 ]
 const monsters = [
@@ -190,7 +191,7 @@ const monsters = [
         health:5,
         level:1,
         drop:3,
-        chance:20
+        chance:100
     },
     {
         id: 2,
@@ -204,7 +205,7 @@ const monsters = [
         health:5,
         level:1,
         drop:3,
-        chance:20
+        chance:100
     },
     {
         id: 3,
@@ -218,7 +219,7 @@ const monsters = [
         health:5,
         level:1,
         drop:5,
-        chance:20
+        chance:100
     },
     {
         id: 4,
@@ -232,7 +233,7 @@ const monsters = [
         health:10,
         level:2,
         drop:4,
-        chance:50
+        chance:100
     },
     {
         id: 5,
@@ -246,7 +247,7 @@ const monsters = [
         health:8,
         level:2,
         drop:3,
-        chance:20
+        chance:100
     },
     {
         id: 6,
@@ -260,7 +261,7 @@ const monsters = [
         health:15,
         level:2,
         drop:6,
-        chance:20
+        chance:100
     },
     {
         id: 7,
@@ -274,7 +275,7 @@ const monsters = [
         health:30,
         level:25,
         drop:6,
-        chance:100
+        chance:0
     },
     {
         id: 8,
@@ -288,7 +289,7 @@ const monsters = [
         health:30,
         level:25,
         drop:6,
-        chance:100
+        chance:0
     },
     {
         id: 9,
@@ -302,91 +303,301 @@ const monsters = [
         health:30,
         level:25,
         drop:6,
-        chance:100
+        chance:0
     },
     {
         id: 10,
-        name:'Goblin Brute',
-        description:'A small, weak goblin. Relies on crushing attacks.',
-        attack:1,
-        defense:1,
-        crush:100,
-        slash:0,
-        pierce:0,
-        health:5,
+        name:'Orc Grunt',
+        description:'A smaller orc, trained in basic fighting tactics.',
+        attack:5,
+        defense:2,
+        crush:10,
+        slash:60,
+        pierce:30,
+        health:15,
         level:4,
-        drop:5,
-        chance:10
+        drop:8,
+        chance:100
     },
     {
         id: 11,
-        name:'Goblin Brute',
-        description:'A small, weak goblin. Relies on crushing attacks.',
-        attack:1,
-        defense:1,
-        crush:100,
-        slash:0,
+        name:'Orc Shell',
+        description:'A smaller orc, wielding a heavy iron shield.',
+        attack:3,
+        defense:6,
+        crush:60,
+        slash:40,
         pierce:0,
-        health:5,
+        health:15,
         level:4,
-        drop:5,
-        chance:10
+        drop:9,
+        chance:100
     },
     {
         id: 12,
-        name:'Goblin Brute',
-        description:'A small, weak goblin. Relies on crushing attacks.',
-        attack:1,
+        name:'Orc Brawler',
+        description:'A smaller orc, fit for close combat.',
+        attack:6,
         defense:1,
-        crush:100,
-        slash:0,
-        pierce:0,
-        health:5,
+        crush:0,
+        slash:40,
+        pierce:60,
+        health:15,
         level:4,
-        drop:5,
-        chance:10
+        drop:7,
+        chance:100
     },
     {
         id: 13,
-        name:'Goblin Brute',
-        description:'A small, weak goblin. Relies on crushing attacks.',
-        attack:1,
-        defense:1,
-        crush:100,
-        slash:0,
+        name:'Orc Champion',
+        description:'A larger orc. It wields a heavy iron greatsword.',
+        attack:10,
+        defense:2,
+        crush:30,
+        slash:70,
         pierce:0,
-        health:5,
+        health:25,
         level:5,
-        drop:5,
-        chance:10
+        drop:10,
+        chance:100
     },
     {
         id: 14,
-        name:'Goblin Brute',
-        description:'A small, weak goblin. Relies on crushing attacks.',
-        attack:1,
-        defense:1,
-        crush:100,
-        slash:0,
-        pierce:0,
-        health:5,
+        name:'Orc Prizefighter',
+        description:'A larger orc. It excels at small skirmishes and duels.',
+        attack:8,
+        defense:3,
+        crush:20,
+        slash:40,
+        pierce:40,
+        health:25,
         level:5,
-        drop:5,
-        chance:10
+        drop:7,
+        chance:100
     },
     {
         id: 15,
-        name:'Goblin Brute',
-        description:'A small, weak goblin. Relies on crushing attacks.',
-        attack:1,
-        defense:1,
+        name:'Orc Immortal',
+        description:'A large orc. They do not go down easily.',
+        attack:4,
+        defense:5,
+        crush:80,
+        slash:20,
+        pierce:0,
+        health:35,
+        level:5,
+        drop:9,
+        chance:100
+    },
+    {
+        id: 16,
+        name:'Orc Leader',
+        description:'A large orc. It boasts incredible attack and defense.',
+        attack:10,
+        defense:5,
+        crush:40,
+        slash:35,
+        pierce:25,
+        health:75,
+        level:102,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 17,
+        name:'Orc Leader',
+        description:'A large orc. It boasts incredible attack and defense.',
+        attack:10,
+        defense:5,
+        crush:40,
+        slash:35,
+        pierce:25,
+        health:75,
+        level:102,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 18,
+        name:'Orc Leader',
+        description:'A large orc. It boasts incredible attack and defense.',
+        attack:10,
+        defense:5,
+        crush:40,
+        slash:35,
+        pierce:25,
+        health:75,
+        level:102,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 19,
+        name:'Shade',
+        description:'A shadow is all that remains of what this creature once was.',
+        attack:15,
+        defense:0,
         crush:100,
         slash:0,
         pierce:0,
-        health:5,
-        level:5,
+        health:50,
+        level:7,
+        drop:11,
+        chance:100
+    },
+    {
+        id: 20,
+        name:'Corrupted Orc',
+        description:'This orc has been corrupted by an unknown power.',
+        attack:12,
+        defense:5,
+        crush:40,
+        slash:35,
+        pierce:25,
+        health:60,
+        level:7,
         drop:5,
-        chance:10
+        chance:0
+    },
+    {
+        id: 21,
+        name:'Walking Tree',
+        description:'The sap of this tree is pitch black.',
+        attack:15,
+        defense:5,
+        crush:50,
+        slash:35,
+        pierce:15,
+        health:75,
+        level:7,
+        drop:12,
+        chance:100
+    },
+    {
+        id: 22,
+        name:'Shadow Monster',
+        description:'Very large. Very dangerous. It would be wise to defeat this creature quickly.',
+        attack:10,
+        defense:10,
+        crush:50,
+        slash:0,
+        pierce:50,
+        health:100,
+        level:9,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 23,
+        name:'Steadfast Soldier',
+        description:'Its large shield blocks most attacks.',
+        attack:8,
+        defense:15,
+        crush:60,
+        slash:30,
+        pierce:10,
+        health:75,
+        level:9,
+        drop:13,
+        chance:100
+    },
+    {
+        id: 24,
+        name:'Demon Soldier',
+        description:'This demon wields a greatsword, glowing red.',
+        attack:20,
+        defense:5,
+        crush:30,
+        slash:60,
+        pierce:10,
+        health:75,
+        level:9,
+        drop:14,
+        chance:100
+    },
+    {
+        id: 25,
+        name:'Lord of the Abyss',
+        description:'This creature has risen from the depths to challenge you.',
+        attack:30,
+        defense:20,
+        crush:20,
+        slash:35,
+        pierce:45,
+        health:200,
+        level:260,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 26,
+        name:'Lord of the Abyss',
+        description:'This creature has risen from the depths to challenge you.',
+        attack:30,
+        defense:20,
+        crush:20,
+        slash:35,
+        pierce:45,
+        health:200,
+        level:260,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 27,
+        name:'Lord of the Abyss',
+        description:'This creature has risen from the depths to challenge you.',
+        attack:30,
+        defense:20,
+        crush:20,
+        slash:35,
+        pierce:45,
+        health:200,
+        level:260,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 28,
+        name:'Beyond Creature',
+        description:'It seems you have broken through beyond your realm... these creatures are all that remain.',
+        attack:35,
+        defense:25,
+        crush:50,
+        slash:25,
+        pierce:25,
+        health:150,
+        level:300,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 29,
+        name:'Beyond Creature',
+        description:'It seems you have broken through beyond your realm... these creatures are all that remain.',
+        attack:35,
+        defense:25,
+        crush:25,
+        slash:50,
+        pierce:25,
+        health:150,
+        level:300,
+        drop:5,
+        chance:0
+    },
+    {
+        id: 30,
+        name:'Beyond Creature',
+        description:'It seems you have broken through beyond your realm... these creatures are all that remain.',
+        attack:35,
+        defense:25,
+        crush:25,
+        slash:25,
+        pierce:50,
+        health:150,
+        level:300,
+        drop:5,
+        chance:0
     }
 ]
 if (localStorage.getItem('first') == 1) {
@@ -401,7 +612,7 @@ if (localStorage.getItem('current') != null) {
 }
 function weaponMain(weapon) {
     return `<div class="equipped">
-                <img src="${weapon.image}">
+                <img src="${weapon.image}" alt="image of ${weapon.name}">
                 <p>${weapon.smallname}</p>
             </div>`
 }
@@ -454,7 +665,7 @@ function levelUp() {
     const hp = JSON.parse(localStorage.getItem('pMaxHP'));
     const mp = JSON.parse(localStorage.getItem('pMaxMP'));
     const lvl = JSON.parse(localStorage.getItem('pLvl'));
-    if (lvl < 6) {
+    if (lvl <= 10) {
         localStorage.setItem('pLvl', lvl + 1);
     }
     const newHP = hp + 5;
@@ -505,7 +716,7 @@ function equipped() {
     return find;
 }
 function equipmentTemplate(weapon) {
-    return `<img src="${weapon.image}">`
+    return `<img src="${weapon.image}" alt="image of ${weapon.name}">`
 }
 function monsterPicker() {
     const level = JSON.parse(localStorage.getItem('pLvl'));
@@ -674,23 +885,75 @@ const dodgeBtn = document.querySelector("#dodgeBtn");
 const defendBtn = document.querySelector("#defendBtn");
 if (attackBtn) {
     attackBtn.addEventListener("click", function() {
-        const active = currentMonster();
-        const monstattack = monstchoice(active);
-        const mDmg = active.attack;
-        const wpnAtk = weaponAttack();
-        const wpnDef = weaponDefense();
-        let trueAtk = 0;
-        let mAtk = 0;
-        if (monstattack == "crush"){
-            trueAtk = wpnAtk * 2;
-            mAtk = Math.floor((mDmg - wpnDef) / 2);
-        }else {
-            trueAtk = wpnAtk;
-            mAtk = (mDmg - wpnDef);
+        if (click == 'y') {
+            click = 'n';
+            const active = currentMonster();
+            const monstattack = monstchoice(active);
+            const mDmg = active.attack;
+            const wpnAtk = weaponAttack();
+            const wpnDef = weaponDefense();
+            let trueAtk = 0;
+            let mAtk = 0;
+            if (monstattack == "crush"){
+                trueAtk = wpnAtk * 2;
+                mAtk = Math.floor((mDmg - wpnDef) / 2);
+            }else {
+                trueAtk = wpnAtk;
+                mAtk = (mDmg - wpnDef);
+            }
+            if (trueAtk < 0) {
+                trueAtk = 0;
+            }
+            if (mAtk < 0) {
+                mAtk = 0;
+            }
+            const MP = JSON.parse(localStorage.getItem('pNowMP'));
+            if (MP != 0) {
+                MPCalculation(-1);
+                setTimeout(function () {
+                    const dead = playerDamage(mAtk);
+                    if (dead <= 0) {
+                    }else {
+                        setTimeout(function () {
+                            monsterDamage(trueAtk);
+                            pHPDisplay();
+                            monstDisplay();
+                            mHPDisplay();
+                            click = 'y';
+                        }, 500)
+                    }
+            }, 100)
+            }
         }
-        const MP = JSON.parse(localStorage.getItem('pNowMP'));
-        if (MP != 0) {
-            MPCalculation(-1);
+    })
+}
+if (dodgeBtn) {
+    dodgeBtn.addEventListener("click", function() {
+        if (click == 'y') {
+            click = 'n';
+            const active = currentMonster();
+            const monstattack = monstchoice(active);
+            const mDmg = active.attack;
+            const wpnAtk = weaponAttack();
+            const wpnDef = weaponDefense();
+            let trueAtk = 0;
+            let mAtk = 0;
+            if (monstattack == "crush"){
+                trueAtk = wpnAtk;
+                mAtk = (mDmg - wpnDef);
+            }else if (monstattack == "slash"){
+                trueAtk = Math.floor(wpnAtk / 2);
+                mAtk = (mDmg - wpnDef) * 2;
+            }else {
+                trueAtk = wpnAtk * 2;
+                mAtk = Math.floor((mDmg - wpnDef) / 2);
+            }
+            if (trueAtk < 0) {
+                trueAtk = 0;
+            }
+            if (mAtk < 0) {
+                mAtk = 0;
+            }
             setTimeout(function () {
                 const dead = playerDamage(mAtk);
                 if (dead <= 0) {
@@ -700,74 +963,52 @@ if (attackBtn) {
                         pHPDisplay();
                         monstDisplay();
                         mHPDisplay();
-                    }, 200)
+                        click = 'y';
+                    }, 500)
                 }
-        }, 100)
+            }, 100)
         }
-    })
-}
-if (dodgeBtn) {
-    dodgeBtn.addEventListener("click", function() {
-        const active = currentMonster();
-        const monstattack = monstchoice(active);
-        const mDmg = active.attack;
-        const wpnAtk = weaponAttack();
-        const wpnDef = weaponDefense();
-        let trueAtk = 0;
-        let mAtk = 0;
-        if (monstattack == "crush"){
-            trueAtk = wpnAtk;
-            mAtk = (mDmg - wpnDef);
-        }else if (monstattack == "slash"){
-            trueAtk = Math.floor(wpnAtk / 2);
-            mAtk = (mDmg - wpnDef) * 2;
-        }else {
-            trueAtk = wpnAtk * 2;
-            mAtk = Math.floor((mDmg - wpnDef) / 2);
-        }
-        setTimeout(function () {
-            const dead = playerDamage(mAtk);
-            if (dead <= 0) {
-            }else {
-                setTimeout(function () {
-                    monsterDamage(trueAtk);
-                    pHPDisplay();
-                    monstDisplay();
-                    mHPDisplay();
-                }, 200)
-            }
-        }, 100)
     })
 }
 if (defendBtn) {
     defendBtn.addEventListener("click", function() {
-        const active = currentMonster();
-        const monstattack = monstchoice(active);
-        const mDmg = active.attack;
-        const wpnAtk = weaponAttack();
-        const wpnDef = weaponDefense();
-        let trueAtk = 0;
-        let mAtk = 0;
-        if (monstattack == "slash"){
-            trueAtk = wpnAtk * 2;
-            mAtk = Math.floor((mDmg - wpnDef) / 2);
-        }else {
-            trueAtk = Math.floor(wpnAtk / 2);
-            mAtk = (mDmg - wpnDef) * 2;
-        }
-        setTimeout(function () {
-            const dead = playerDamage(mAtk);
-            if (dead <= 0) {
+        if (click == 'y') {
+            click = 'n';
+            const active = currentMonster();
+            const monstattack = monstchoice(active);
+            const mDmg = active.attack;
+            const wpnAtk = weaponAttack();
+            const wpnDef = weaponDefense();
+            let trueAtk = 0;
+            let mAtk = 0;
+            if (monstattack == "slash"){
+                trueAtk = wpnAtk * 2;
+                mAtk = Math.floor((mDmg - wpnDef) / 2);
             }else {
-                setTimeout(function () {
-                    MPCalculation(1);
-                    monsterDamage(trueAtk);
-                    pHPDisplay();
-                    monstDisplay();
-                    mHPDisplay();
-                }, 200)
+                trueAtk = Math.floor(wpnAtk / 2);
+                mAtk = (mDmg - wpnDef) * 2;
             }
-        }, 100)
+            if (trueAtk < 0) {
+                trueAtk = 0;
+            }
+            if (mAtk < 0) {
+                mAtk = 0;
+            }
+            setTimeout(function () {
+                const dead = playerDamage(mAtk);
+                if (dead <= 0) {
+                }else {
+                    setTimeout(function () {
+                        MPCalculation(1);
+                        monsterDamage(trueAtk);
+                        pHPDisplay();
+                        monstDisplay();
+                        mHPDisplay();
+                        click = 'y';
+                    }, 500)
+                }
+            }, 100)
+        }
     })
 }
 const invHTML = found().map(weaponInv).join("");

@@ -1,0 +1,8 @@
+main {
+    grid-template-columns: none;
+    overflow: scroll;
+}
+#inventory {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
